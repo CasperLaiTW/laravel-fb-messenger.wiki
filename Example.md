@@ -1,5 +1,3 @@
-# Example
-
 *Example only show `handle` method*
 
 ## Text Message
