@@ -29,8 +29,8 @@ Arguments
 |---------	|----------	|---------------------------------------------	|
 | payload 	| Yes      	| If `delete` option is true, can be optional 	|
 
-
 Options
+
 | Name     	| Required 	|
 |----------	|----------	|
 | delete 	| No      	|
