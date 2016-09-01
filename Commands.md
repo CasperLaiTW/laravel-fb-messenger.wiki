@@ -20,7 +20,7 @@ Arguments
 Set start button
 
 ```shell
-php artisan fb:greeting {payload?} {--d | delete : delete the start button}
+php artisan fb:get-start {payload?} {--d | delete : delete the start button}
 ```
 
 Arguments
