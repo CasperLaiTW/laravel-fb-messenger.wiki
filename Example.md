@@ -46,3 +46,29 @@ use Casperlaitw\LaravelFbMessenger\Messages\Generic;
         ->addWebButton('google', 'http://www.google.com');
     $this->send($generic);
 ```
+
+### Postback Handler
+```php
+use Casperlaitw\LaravelFbMessenger\Contracts\PostbackHandler;
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\Text;
+
+class StartupPostback extends PostbackHandler
+{
+
+    // If webhook get the $payload is `USER_DEFINED_PAYLOAD` will run this postback handler
+    protected $payload = 'USER_DEFINED_PAYLOAD';
+
+    /**
+     * Handle the chatbot message
+     *
+     * @param ReceiveMessage $message
+     *
+     * @return mixed
+     */
+    public function handle(ReceiveMessage $message)
+    {
+        $this->send(new Text($message->getSender(), "I got your payload"));
+    }
+}
+```
