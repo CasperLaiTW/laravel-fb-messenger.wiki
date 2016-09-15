@@ -13,6 +13,8 @@ public function handle(ReceiveMessage $message)
 ```
 
 ## Button Template Message
+
+### Default
 ```php
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
 use Casperlaitw\LaravelFbMessenger\Messages\ButtonTemplate;
@@ -29,7 +31,25 @@ public function handle(ReceiveMessage $message)
 }
 ```
 
+### Call Button
+*Call button only use by itself.*
+
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\ButtonTemplate;
+...
+public function handle(ReceiveMessage $message)
+{
+    $button = new ButtonTemplate($message->getSender(), 'Default text');
+    $button
+        ->setText('Choose')
+        ->addCallButton('title', '+15105551234');
+    $this->send($button);
+}
+```
+
 ## Generic Template Message
+*Share button only use in the Generic Template Message*
 ```php
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
 use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
@@ -43,7 +63,8 @@ use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
     $generic->addElement('Second item', 'description')
         ->buttons()
         ->addPostBackButton('Second Button')
-        ->addWebButton('google', 'http://www.google.com');
+        ->addWebButton('google', 'http://www.google.com')
+        ->addShareButton();
     $this->send($generic);
 ```
 
