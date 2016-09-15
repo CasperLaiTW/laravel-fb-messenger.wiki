@@ -12,14 +12,14 @@ public function handle(ReceiveMessage $message)
 }
 ```
 
-## Button Message
+## Button Template Message
 ```php
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
-use Casperlaitw\LaravelFbMessenger\Messages\Button;
+use Casperlaitw\LaravelFbMessenger\Messages\ButtonTemplate;
 ...
 public function handle(ReceiveMessage $message)
 {
-    $button = new Button($message->getSender(), 'Default text');
+    $button = new ButtonTemplate($message->getSender(), 'Default text');
     $button
         ->setText('Choose')
         ->addPostBackButton('First Bbutton')
@@ -29,12 +29,12 @@ public function handle(ReceiveMessage $message)
 }
 ```
 
-## Generic Message
+## Generic Template Message
 ```php
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
-use Casperlaitw\LaravelFbMessenger\Messages\Generic;
+use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
 ...
-    $generic = new Generic($message->getSender());
+    $generic = new GenericTemplate($message->getSender());
     $generic
         ->addElement('First item', 'description')
         ->buttons()
