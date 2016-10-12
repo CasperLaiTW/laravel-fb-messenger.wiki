@@ -93,3 +93,25 @@ class StartupPostback extends PostbackHandler
     }
 }
 ```
+
+## Quick Reply
+
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\Text;
+use Casperlaitw\LaravelFbMessenger\Messages\QuickReply;
+
+...
+public function handle(ReceiveMessage $message)
+{
+    $text = new Text($message->getSender(), "Default Handler: {$message->getMessage()}");
+    $text->addQuick(new QuickReply('Red', 'PAYLOAD_RED'))
+         ->addQuick(new QuickReply('Green', 'PAYLOAD_GREEN'));
+    
+    $this->send($text);
+}
+```
+![Quick reply image](https://cdn.rawgit.com/CasperLaiTW/laravel-fb-messenger/master/docs/images/quick-reply.png)
+
+User click your quick reply, `Webhook` will receive `Postback` object.
+So You should use `PostbackHandler` processed.
