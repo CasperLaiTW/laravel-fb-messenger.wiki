@@ -27,11 +27,29 @@ public function handle(ReceiveMessage $message)
    $image->enableReuse();
    $response = $this->send($image);
 
-   // You can use attachment_id to reusable
-   $attachmentId = $response->getResponse()['attachment_id'] ;   
+   // You can store attachment_id to reusable
+   $attachmentId = $response->getResponse()['attachment_id'] ; 
 }
 ...
 ```
+
+### Attachment Reuseable
+
+If my `attachment_id = 1379437372074251`
+
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\Image;
+...
+public function handle(ReceiveMessage $message)
+{
+   $image = new Image($message->getSender(), null);
+   $image->setAttachmentId(1379437372074251);
+   $this->send($image);
+}
+...
+```
+
 
 ## Button Template Message
 
