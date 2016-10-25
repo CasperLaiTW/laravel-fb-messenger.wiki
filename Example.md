@@ -12,6 +12,27 @@ public function handle(ReceiveMessage $message)
 }
 ```
 
+## Attachment Message
+
+Support reusable in the `v2.0`
+
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\Image;
+...
+public function handle(ReceiveMessage $message)
+{
+   $image = new Image($message->getSender(), 'https://petersapparel.parseapp.com/img/shirt.png');
+   // If you want to reusable.
+   $image->enableReuse();
+   $response = $this->send($image);
+
+   // You can use attachment_id to reusable
+   $attachmentId = $response->getResponse()['attachment_id'] ;   
+}
+...
+```
+
 ## Button Template Message
 
 ### Default
