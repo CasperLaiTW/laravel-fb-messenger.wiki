@@ -154,3 +154,22 @@ public function handle(ReceiveMessage $message)
 
 User click your quick reply, `Webhook` will receive `Postback` object.
 So You should use `PostbackHandler` processed.
+
+## Get User Info
+
+Get user info from sender id.
+
+Response columns reference [docs](https://developers.facebook.com/docs/messenger-platform/user-profile)
+
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\User;
+
+...
+public function handle(ReceiveMessage $message)
+{
+    // response will get user info array.
+    $response = $this->send(new User($message->getSender());
+    
+}
+```
