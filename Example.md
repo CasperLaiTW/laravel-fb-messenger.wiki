@@ -106,8 +106,42 @@ use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
         ->addShareButton();
     $this->send($generic);
 ```
+### Account Link
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
+...
+    $generic = new GenericTemplate($message->getSender());
+    $generic
+        ->addElement('First item', 'description')
+        ->buttons()
+        ->addPostBackButton('First Button')
+        ->addAccountLinkButton('My auth url');
+    $this->send($generic);
+```
 
-### Postback Handler
+## List Template
+```php
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\ListTemplate;
+use Casperlaitw\LaravelFbMessenger\Messages\UrlButton;
+...
+    $template = new ListTemplate($message->getSender());
+    $template->setButton(new Button(Button::TYPE_POSTBACK, 'Read More', 'GET_MORE_LIST'));
+    $defaultButton = new UrlButton(null, 'https://developers.facebook.com/docs/messenger-platform/send-api-reference/list-template');
+    $template->addElement('Moving list', 'Help you to check all of them', 'http://www.mk-sokolovi.com/wp/wp-content/uploads/2013/07/T-shirt-Vector.jpg')
+        ->setDefaultAction($defaultButton)
+        ->buttons()
+        ->addWebButton('View', 'https://developers.facebook.com/docs/messenger-platform/send-api-reference/list-template');
+    $template->addElement('Cleaning list', 'Help you to check all of them', 'http://www.mk-sokolovi.com/wp/wp-content/uploads/2013/07/T-shirt-Vector.jpg')
+        ->setDefaultAction($defaultButton)
+        ->buttons()
+        ->addWebButton('View', 'https://developers.facebook.com/docs/messenger-platform/send-api-reference/list-template');
+
+    $this->send($template);
+```
+
+## Postback Handler
 ```php
 use Casperlaitw\LaravelFbMessenger\Contracts\PostbackHandler;
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
