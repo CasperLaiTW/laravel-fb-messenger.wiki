@@ -108,7 +108,7 @@ use Casperlaitw\LaravelFbMessenger\Messages\GenericTemplate;
 ```
 ### Account Link
 
-Support `v2.0`
+Support in `v2.0`
 
 ```php
 use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
