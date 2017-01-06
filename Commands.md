@@ -88,6 +88,7 @@ fb:whitelisting --domain="https://example.com" --domain="https://example2.com" -
 
 
 Options
+
 | Name     	| Required 			| Array		|
 |----------	|----------			|----------	|
 | domain 	| Yes (read must be ignore)    	| Yes		|
