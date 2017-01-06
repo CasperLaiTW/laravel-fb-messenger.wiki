@@ -2,7 +2,7 @@
 - [fb:greeting](#fbgreeting)
 - [fb:get-start](#fbget-start)
 - [fb:menus](#fbmenus)
-
+- [fb:whitelisting](#fbwhitelisting)
 
 ## fb:greeting
 Set facebook messenger greeting text
@@ -62,3 +62,35 @@ Options
 | delete 	| No      	| No            |
 
 
+## fb:whitelisting
+Set domain whitelisting
+```shell
+fb:whitelisting {--domain=* : Your domain url} {--d | delete : Delete the domain url} {--r | read : Read domain whitelising}
+```
+
+### Read whitelisting
+Command will show all whitelisting you added.
+```shell
+fb:whitelisting --read
+```
+
+### Add whitelisting
+Whitelisting will add `https://example.com` and `https://example2.com` domains from whitelisting.
+```shell
+fb:whitelisting --domain="https://example.com" --domain="https://example2.com"
+```
+
+### Delete whitelisting
+Whitelisting will delete `https://example.com` and `https://example2.com` domains from whitelisting.
+```shell
+fb:whitelisting --domain="https://example.com" --domain="https://example2.com" --delete
+```
+
+
+Options
+| Name     	| Required 			| Array		|
+|----------	|----------			|----------	|
+| domain 	| Yes (read must be ignore)    	| Yes		|
+| delete	| No				| No		|
+| add		| No				| No		|
+| read		| No				| No		|
