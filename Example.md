@@ -197,6 +197,9 @@ class ListTemplateHandler extends BaseHandler
 ```
 
 ## Postback Handler
+
+### Normal Payload
+
 ```php
 namespace App;
 
@@ -220,6 +223,49 @@ class StartupPostback extends PostbackHandler
     public function handle(ReceiveMessage $message)
     {
         $this->send(new Text($message->getSender(), "I got your payload"));
+    }
+}
+```
+
+### Regex Payload
+
+If you want to get payload equals `MORE 1` ~ `MORE 99` or more... 
+
+```php
+namespace App;
+
+use Casperlaitw\LaravelFbMessenger\Contracts\PostbackHandler;
+use Casperlaitw\LaravelFbMessenger\Messages\ReceiveMessage;
+use Casperlaitw\LaravelFbMessenger\Messages\Text;
+
+class StartupPostback extends PostbackHandler
+{
+
+    // If webhook get the $payload is `USER_DEFINED_PAYLOAD` will run this postback handler
+    protected $payload = '^MORE\s(?P<id>[0-9]*)$';
+
+    /**
+     * Handle the chatbot message
+     *
+     * @param ReceiveMessage $message
+     *
+     * @return mixed
+     */
+    public function handle(ReceiveMessage $message)
+    {
+        $id = $this->getId($message->getPostback());
+        $this->send(new Text($message->getSender(), "I got your payload. Your id: {$id}"));
+    }
+
+    /**
+     * @param $payload
+     * @return string
+     */
+    protected function getId($payload)
+    {
+        preg_match("/{$this->payload}/", $payload, $matches);
+
+        return $matches['id'];
     }
 }
 ```
