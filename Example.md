@@ -241,7 +241,7 @@ use Casperlaitw\LaravelFbMessenger\Messages\Text;
 class StartupPostback extends PostbackHandler
 {
 
-    // If webhook get the $payload is `USER_DEFINED_PAYLOAD` will run this postback handler
+    // If webhook get the $payload is `MORE 1` or `MORE (\d+)` will run this postback handler
     protected $payload = '^MORE\s(?P<id>[0-9]*)$';
 
     /**
