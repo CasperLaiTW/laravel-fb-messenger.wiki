@@ -39,27 +39,48 @@ Options
 ## fb:menus
 Set persistent menu buttons
 
+### Publish menu file
 ```shell
-php artisan fb:menus {--type=* : Menu type} {--name=* : Menu name} {--url=* : Menu url or payload} {--d | delete : Delete the menus}
+php artisan vendor:publish --provider="Casperlaitw\LaravelFbMessenger\LaravelFbMessengerServiceProvider" --tag="menu"
 ```
 
-Demo
-```shell
-php artisan fb:menus --type=postback --name=Food --url=GET_FOOD_MENU --type=postback --name=dessert --url=GET_DESSERT_MENU --type=web_url --name="Our website" --url=https://www.facebook.com
+### Configure menu
+
+File in the `routes/menu.php`
+
+```php
+
+use Casperlaitw\LaravelFbMessenger\Messages\UrlButton;
+
+Menu::locale('default', function () {
+   Menu::postback('Test Button', 'TEST_POSTBACK');
+   Menu::webUrl('WebUrl', 'https://github.com/CasperLaiTW/laravel-fb-messenger');
+
+   Menu::nested('SubMenu', function () {
+      Menu::postback('SubMenu-Button', 'TEST_SUB_BUTTON');
+      Menu::webUrl(new UrlButton('SubMenu-WebUrl', 'https://github.com/CasperLaiTW/laravel-fb-messenger'));
+   });
+});
+
+Menu::locale('zh_TW', function () {
+    Menu::disableInput();
+    Menu::postback('zh_TW Test Button', 'TEST_POSTBACK');
+    Menu::postback('zh_TW Test Button', 'TEST_POSTBACK');
+    Menu::postback('zh_TW Test Button', 'TEST_POSTBACK');
+});
 ```
 
-**If you do not pass any options, will into interactive mode**
+then run command to setup
+```shell
+php artisan fb:menus
+```
 
-The option pair is limited to 5. [Persistent Menu Document](https://developers.facebook.com/docs/messenger-platform/thread-settings/persistent-menu)
+Messenger App
 
-Options
+![Persistent Menu](https://cdn.rawgit.com/CasperLaiTW/laravel-fb-messenger/master/docs/images/persistent-menu.png)
 
-| Name     	| Required 	| Array 	|
-|----------	|----------	|----------	|
-| type          | No            | Yes           |
-| name          | No            | Yes           |
-| url           | No            | Yes           |
-| delete 	| No      	| No            |
+
+
 
 
 ## fb:whitelisting
@@ -75,15 +96,15 @@ fb:whitelisting --read
 ```
 
 ### Add whitelisting
-Whitelisting will add `https://example.com` and `https://example2.com` domains from whitelisting.
+Whitelisting will set `https://example.com` and `https://example2.com` domains.
 ```shell
 fb:whitelisting --domain="https://example.com" --domain="https://example2.com"
 ```
 
 ### Delete whitelisting
-Whitelisting will delete `https://example.com` and `https://example2.com` domains from whitelisting.
+Whitelisting will delete all domains.
 ```shell
-fb:whitelisting --domain="https://example.com" --domain="https://example2.com" --delete
+fb:whitelisting --delete
 ```
 
 
@@ -93,5 +114,4 @@ Options
 |----------	|----------			|----------	|
 | domain 	| Yes (read must be ignore)    	| Yes		|
 | delete	| No				| No		|
-| add		| No				| No		|
 | read		| No				| No		|
