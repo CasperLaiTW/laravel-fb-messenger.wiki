@@ -52,6 +52,7 @@ File in the `routes/menu.php`
 
 use Casperlaitw\LaravelFbMessenger\Messages\UrlButton;
 
+// default locale must be required.
 Menu::locale('default', function () {
    Menu::postback('Test Button', 'TEST_POSTBACK');
    Menu::webUrl('WebUrl', 'https://github.com/CasperLaiTW/laravel-fb-messenger');
