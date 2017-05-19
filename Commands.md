@@ -3,6 +3,7 @@
 - [fb:get-start](#fbget-start)
 - [fb:menus](#fbmenus)
 - [fb:whitelisting](#fbwhitelisting)
+- [fb:code](#fbcode)
 
 ## fb:greeting
 Set facebook messenger greeting text
@@ -116,3 +117,21 @@ Options
 | domain 	| Yes (read must be ignore)    	| Yes		|
 | delete	| No				| No		|
 | read		| No				| No		|
+
+
+## fb:code
+Creating messenger code
+
+```shell
+php artisan fb:code {--s|size : Image size} {--r|ref : Ref}
+```
+
+
+Options
+
+| Name     	| Required 	| Default 	|
+|----------	|----------	|----------	|
+| size		| No      	| 1000		|
+| ref		| No      	|		|
+
+
