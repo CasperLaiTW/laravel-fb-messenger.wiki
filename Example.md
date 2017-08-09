@@ -127,6 +127,7 @@ class GenericTemplateHandler extends BaseHandler
     public function handle(ReceiveMessage $message)
     {
         $generic = new GenericTemplate($message->getSender());
+        $defaultButton = new UrlButton(null, 'https://developers.facebook.com/docs/messenger-platform/send-api-reference/list-template');
         $generic
             ->addElement('First item', 'description')
             ->buttons()
